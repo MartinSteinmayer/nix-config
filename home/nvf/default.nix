@@ -2,6 +2,7 @@
 {
   imports = [
     ./plugins/ai/sidekick.nix
+    ./plugins/ai/pi-nvim.nix
     ./core.nix
     ./keymaps.nix
     ./autocmd.nix

@@ -100,6 +100,7 @@ in
       yazi
       lazygit
       zellij
+      tmux
       inputs.llm-agents.packages.${pkgs.system}.opencode
       inputs.llm-agents.packages.${pkgs.system}.pi
       ripgrep

@@ -83,8 +83,24 @@
       require("sidekick").setup({
         cli = {
           mux = {
-            backend = "zellij",
+            backend = "tmux",
             enabled = true,
+            create = "terminal",
+          },
+          tools = {
+            -- Keep ordinary Pi available without stealing the named hosted session.
+            pi = {
+              is_proc = function(_, proc)
+                return not proc.cmd:find("--pi-nvim-hosted", 1, true)
+                  and vim.regex([[\<pi\>]]):match_str(proc.cmd) ~= nil
+              end,
+            },
+            pi_nvim = {
+              cmd = { "pi", "--extension", "/home/martin/pi.nvim/pi/extension.ts", "--pi-nvim-hosted" },
+              is_proc = "--pi-nvim-hosted",
+              -- Keep live output when leaving terminal mode, not a static tmux dump.
+              native_scroll = true,
+            },
           },
         },
         keymap = {
